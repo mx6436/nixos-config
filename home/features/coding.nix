@@ -4,6 +4,20 @@
 }:
 
 let
+  agentRuntime = with pkgs; [
+    nodejs_latest
+    python3
+    pyright
+  ];
+
+  withAgentRuntime =
+    pkg:
+    pkgs.runCommandLocal "${pkg.name}-with-runtime" { nativeBuildInputs = [ pkgs.makeWrapper ]; } ''
+      mkdir -p $out/bin
+      makeWrapper ${pkgs.lib.getExe pkg} $out/bin/${pkg.meta.mainProgram} \
+        --prefix PATH : ${pkgs.lib.makeBinPath agentRuntime}
+    '';
+
   lspTools = with pkgs; [
     bash-language-server
     fish-lsp
@@ -21,8 +35,8 @@ in
 
 {
   home.packages = with pkgs; [
-    nodejs
-    pi-coding-agent
+    (withAgentRuntime claude-code)
+    (withAgentRuntime pi-coding-agent)
   ];
 
   programs.direnv = {
@@ -52,7 +66,7 @@ in
       ps: with ps; [
         nixd
         nixfmt
-        # maa-framework dependencies
+        # maa-support-extension dependencies
         pipewire
         libei
       ]
