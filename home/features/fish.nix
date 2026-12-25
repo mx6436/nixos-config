@@ -20,6 +20,7 @@
     interactiveShellInit = ''
       set fish_greeting
       set EDITOR hx
+      fish_add_path ~/.local/bin
 
       # muticd
       function multicd
