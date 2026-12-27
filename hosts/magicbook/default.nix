@@ -1,4 +1,5 @@
 {
+  lib,
   pkgs,
   ...
 }:
@@ -53,6 +54,11 @@
 
   boot.kernelParams = [
     "quiet"
+  ];
+
+  # linux-firmware 20261224 breaks WCN6855 ath11k MHI init (-110)
+  hardware.firmware = lib.mkBefore [
+    (pkgs.callPackage ../../pkgs/linux-firmware-wcn6855-amss.nix { })
   ];
 
   # Allow unfree software
