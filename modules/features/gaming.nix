@@ -4,6 +4,7 @@
   imports = [
     inputs.nur-packages.nixosModules.reliquary-archiver
     inputs.nur-packages.nixosModules.irminsul
+    inputs.nur-packages.nixosModules.ggscanner
   ];
 
   boot.kernelModules = [ "ntsync" ];
@@ -22,4 +23,5 @@
 
   programs.reliquary-archiver.enable = true;
   programs.irminsul.enable = true;
+  programs.ggscanner.enable = true;
 }
