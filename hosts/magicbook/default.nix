@@ -28,7 +28,6 @@
     ../../modules/desktop
 
     ../../modules/features/clash-nyanpasu.nix
-    ../../modules/features/docker.nix
     ../../modules/features/fcitx5.nix
     ../../modules/features/fish.nix
     ../../modules/features/gaming.nix
@@ -36,6 +35,7 @@
     ../../modules/features/nix-ld.nix
     ../../modules/features/onedrive.nix
     ../../modules/features/secureboot.nix
+    ../../modules/features/waydroid.nix
   ];
 
   # Creates a zram block device and uses it as a swap device
