@@ -6,7 +6,7 @@
 
 - **格式化**：`nix fmt`
 - **求值与空跑构建**：`nixos-rebuild dry-build --flake .#magicbook`
-- **仅构建不切换**：`nixos-rebuild build --flake .#magicbook`
+- **仅构建不切换**：`nixos-rebuild build --flake .#magicbook --no-link`
 - **更新 flake inputs**：`nix flake update`（或 `nix flake update <input>`）
 
 新建 `.nix` 文件后需先执行 `git add` 再求值或构建——Nix flake 会忽略未追踪文件。
