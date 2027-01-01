@@ -18,6 +18,8 @@
     tree
   ];
 
+  programs.git.settings.core.quotepath = false;
+
   xdg.userDirs = {
     enable = true;
     createDirectories = true;
